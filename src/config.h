@@ -25,7 +25,7 @@ constexpr uint8_t PIN_KEYPAD_COL_4 = 19;  // pin 8
 
 // Temporary: prints the state of the 8 keypad pins and GPIO2 to the serial
 // monitor twice a second. Set to false when done debugging.
-constexpr bool KEYPAD_DEBUG = true;
+constexpr bool KEYPAD_DEBUG = false;
 constexpr uint8_t PIN_KEYPAD_DEBUG_EXTRA = 2;  // pin that R1 was soldered to by mistake
 
 constexpr uint8_t PIN_I2C_SDA = 21;
