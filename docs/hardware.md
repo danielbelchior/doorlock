@@ -21,14 +21,14 @@
 
 | Part | Part pin | Signal | ESP32 pin | Changed from v1 |
 |---|---|---|---|---|
-| Keypad | 1 | Row R1 | GPIO 19 | |
-| Keypad | 2 | Row R2 | GPIO 18 | |
-| Keypad | 3 | Row R3 | GPIO 5 | |
-| Keypad | 4 | Row R4 | GPIO 17 | |
-| Keypad | 5 | Column C1 | GPIO 16 | |
-| Keypad | 6 | Column C2 | GPIO 4 | |
-| Keypad | 7 | Column C3 | **GPIO 25** | was GPIO 2 |
-| Keypad | 8 | Column C4 | **GPIO 26** | was GPIO 15 |
+| Keypad | 1 | Row R1 | GPIO 26 | cable reversed |
+| Keypad | 2 | Row R2 | GPIO 25 | cable reversed |
+| Keypad | 3 | Row R3 | GPIO 4 | cable reversed |
+| Keypad | 4 | Row R4 | GPIO 16 | cable reversed |
+| Keypad | 5 | Column C1 | GPIO 17 | cable reversed |
+| Keypad | 6 | Column C2 | GPIO 5 | cable reversed |
+| Keypad | 7 | Column C3 | GPIO 18 | cable reversed |
+| Keypad | 8 | Column C4 | GPIO 19 | cable reversed |
 | OLED | SDA | I2C data | GPIO 21 | LCD in v2.1 |
 | OLED | SCL | I2C clock | GPIO 22 | LCD in v2.1 |
 | OLED | VCC | Power | **3V3** | was 5V (LCD) in v2.1 |
@@ -54,7 +54,7 @@ The diagram below shows where each wire lands on the common 30-pin DevKit V1. Ot
 - **OLED burn-in.** OLED pixels fade when they show the same image for a long time. The firmware keeps the contrast moderate (`DISPLAY_CONTRAST`) and turns the panel off at night while idle (`DISPLAY_OFF_HOUR`, `DISPLAY_ON_HOUR`).
 - **LED data level.** An SK6812 powered from 5V expects a high level of about 3.5V or more, and the ESP32 outputs 3.3V. If the LED stays dark or flickers, add a 74AHCT125 buffer on DIN, or power the LED from about 4.3V by putting a diode in series with its VCC.
 - **100 nF capacitor.** It decouples the LED's internal driver. One LED on short wires at low brightness often works without it, but it is recommended. Many ready-made SK6812/WS2812 boards already include one.
-- **Strapping pins.** GPIO 0, 2, 12 and 15 decide how the ESP32 boots. Keep them free. v2 moved the keypad columns off GPIO 2 and 15 for this reason. GPIO 5 is also a strapping pin, but a keypad row is safe there because it is only connected to something while a key is pressed.
+- **Strapping pins.** GPIO 0, 2, 12 and 15 decide how the ESP32 boots. Keep them free. v2 moved the keypad columns off GPIO 2 and 15 for this reason. GPIO 5 is also a strapping pin, but a keypad pin (now column C2) is safe there because it is only connected to something while a key is pressed.
 - **Pins to avoid.** GPIO 6 to 11 are wired to the flash chip. GPIO 34 to 39 are input-only and have no internal pull-ups, so they cannot drive a keypad.
 - **GPIO 16 and 17.** On WROVER modules (the ones with PSRAM) these two pins are used by the PSRAM. On such a board, move keypad R4 and C1 to free pins (for example GPIO 27 and GPIO 32) and update `src/config.h`.
 - **Buzzer at 3.3V, not 5V.** The MH-FMD switches the buzzer with a PNP transistor whose emitter sits at the module's VCC. At 5V, the ESP32's 3.3V HIGH level cannot turn the transistor off, so the buzzer would beep all the time. Powered from 3V3 it works correctly. Many active buzzers are rated 3.5 to 5V, so at 3.3V it is quieter; if it is too quiet for you, drive a 5V buzzer through an NPN transistor (HIGH = on) and set `BUZZER_ACTIVE_LOW` to `false`.

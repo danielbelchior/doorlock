@@ -32,8 +32,8 @@ Every screen is described in [docs/DESIGN.md](docs/DESIGN.md#oled-screens).
 
 | Part | Part pin | ESP32 |
 |---|---|---|
-| Keypad | 1, 2, 3, 4 (rows R1 to R4) | GPIO 19, 18, 5, 17 |
-| Keypad | 5, 6, 7, 8 (columns C1 to C4) | GPIO 16, 4, **25**, **26** |
+| Keypad | 1, 2, 3, 4 (rows R1 to R4) | GPIO 26, 25, 4, 16 |
+| Keypad | 5, 6, 7, 8 (columns C1 to C4) | GPIO 17, 5, 18, 19 |
 | OLED I2C | SDA / SCL | GPIO 21 / GPIO 22 |
 | OLED I2C | VCC / GND | **3V3** / GND |
 | SK6812 LED | DIN (through 330 Ω) | GPIO 23 |

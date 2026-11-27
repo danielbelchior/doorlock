@@ -46,8 +46,8 @@ An admin manages users and WiFi from the web page, and reaches a service menu on
 
 | Part | ESP32 pins |
 |---|---|
-| 4x4 keypad, rows R1 to R4 | GPIO 19, 18, 5, 17 |
-| 4x4 keypad, columns C1 to C4 | GPIO 16, 4, 25, 26 |
+| 4x4 keypad, rows R1 to R4 | GPIO 26, 25, 4, 16 |
+| 4x4 keypad, columns C1 to C4 | GPIO 17, 5, 18, 19 |
 | OLED 0.96" SSD1306 I2C (`0x3C`) | SDA 21, SCL 22, **3V3** |
 | SK6812 RGBW LED | DIN 23 through 330 Ω, 5V |
 | MH-FMD active buzzer (LOW = on) | I/O 33, **3V3** |

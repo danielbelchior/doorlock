@@ -40,8 +40,8 @@ Everything you would normally change is in `src/config.h`.
 
 | Constant | Default | Meaning |
 |---|---|---|
-| `PIN_KEYPAD_ROW_1..4` | 19, 18, 5, 17 | Keypad rows (connector pins 1 to 4) |
-| `PIN_KEYPAD_COL_1..4` | 16, 4, 25, 26 | Keypad columns (connector pins 5 to 8) |
+| `PIN_KEYPAD_ROW_1..4` | 26, 25, 4, 16 | Keypad rows (connector pins 1 to 4) |
+| `PIN_KEYPAD_COL_1..4` | 17, 5, 18, 19 | Keypad columns (connector pins 5 to 8) |
 | `PIN_I2C_SDA`, `PIN_I2C_SCL` | 21, 22 | OLED I2C bus |
 | `PIN_LED` | 23 | SK6812 data |
 | `DISPLAY_I2C_ADDRESS` | `0x3C` | OLED address (some modules use `0x3D`) |

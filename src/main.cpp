@@ -132,6 +132,83 @@ void updateDisplayStatus() {
   display.setAsleep(inQuietHours(local.tm_hour) && game.restingFor(DISPLAY_NIGHT_WAKE_MS));
 }
 
+// --- Keypad debug (KEYPAD_DEBUG in config.h) ------------------------------
+// Line 1, per pin: '1' = free (follows the pull-up and the pull-down),
+// 'L' = stuck LOW (short to GND, LED, bridge), 'H' = stuck HIGH (short to 3V3).
+// Line 2: each pin driven LOW in turn; lists the other pins that follow it.
+// Row-column pair = key closed. Row-row or column-column pair = short.
+const char* const kDebugNames[] = {"R1", "R2", "R3", "R4", "C1", "C2", "C3", "C4", "G2"};
+const uint8_t kDebugPins[] = {PIN_KEYPAD_ROW_1, PIN_KEYPAD_ROW_2, PIN_KEYPAD_ROW_3,
+                              PIN_KEYPAD_ROW_4, PIN_KEYPAD_COL_1, PIN_KEYPAD_COL_2,
+                              PIN_KEYPAD_COL_3, PIN_KEYPAD_COL_4, PIN_KEYPAD_DEBUG_EXTRA};
+constexpr uint8_t kDebugCount = sizeof(kDebugPins);
+uint32_t nextKeypadDebugMs = 0;
+
+char pinState(uint8_t pin) {
+  pinMode(pin, INPUT_PULLUP);
+  delayMicroseconds(100);
+  const int up = digitalRead(pin);
+  pinMode(pin, INPUT_PULLDOWN);
+  delayMicroseconds(100);
+  const int down = digitalRead(pin);
+  pinMode(pin, INPUT);
+  if (up == HIGH && down == LOW) return '1';
+  return up == LOW ? 'L' : 'H';
+}
+
+char keyFor(uint8_t a, uint8_t b) {  // indexes into kDebugPins
+  if (a < 4 && b >= 4 && b < 8) return keymap[a][b - 4];
+  if (b < 4 && a >= 4 && a < 8) return keymap[b][a - 4];
+  return 0;
+}
+
+void printKeypadDebug() {
+  if (!timeReached(nextKeypadDebugMs)) return;
+  nextKeypadDebugMs = millis() + 500;
+
+  String line = "[kp] estado:";
+  char state[kDebugCount];
+  for (uint8_t i = 0; i < kDebugCount; i++) {
+    state[i] = pinState(kDebugPins[i]);
+    line += ' ';
+    line += kDebugNames[i];
+    line += '=';
+    line += state[i];
+  }
+  Serial.println(line);
+
+  line = "[kp] ligacoes:";
+  bool any = false;
+  for (uint8_t i = 0; i < kDebugCount; i++) pinMode(kDebugPins[i], INPUT_PULLUP);
+  // Pins stuck LOW or HIGH would look linked to everything; they are skipped.
+  for (uint8_t i = 0; i < kDebugCount; i++) {
+    if (state[i] != '1') continue;
+    pinMode(kDebugPins[i], OUTPUT);
+    digitalWrite(kDebugPins[i], LOW);
+    delayMicroseconds(100);
+    for (uint8_t j = i + 1; j < kDebugCount; j++) {
+      if (state[j] != '1' || digitalRead(kDebugPins[j]) != LOW) continue;
+      any = true;
+      line += ' ';
+      line += kDebugNames[i];
+      line += '-';
+      line += kDebugNames[j];
+      const char key = keyFor(i, j);
+      if (key) {
+        line += "(tecla ";
+        line += key;
+        line += ')';
+      } else {
+        line += "(CURTO)";
+      }
+    }
+    pinMode(kDebugPins[i], INPUT_PULLUP);
+  }
+  if (!any) line += " nenhuma";
+  Serial.println(line);
+  // Keypad::getKey() sets the pin modes it needs again on every scan.
+}
+
 }  // namespace
 
 void setup() {
@@ -186,7 +263,10 @@ void loop() {
 
   if (restartPending && timeReached(restartAtMs)) ESP.restart();
 
+  if (KEYPAD_DEBUG) printKeypadDebug();
+
   const char key = keypad.getKey();
+  if (KEYPAD_DEBUG && key != NO_KEY) Serial.printf("[kp] getKey: %c\n", key);
   if (key == NO_KEY) return;
 
   display.setAsleep(false);

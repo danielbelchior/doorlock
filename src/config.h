@@ -12,14 +12,21 @@
 constexpr uint8_t KEYPAD_ROWS = 4;
 constexpr uint8_t KEYPAD_COLS = 4;
 
-constexpr uint8_t PIN_KEYPAD_ROW_1 = 19;  // keypad connector pin 1
-constexpr uint8_t PIN_KEYPAD_ROW_2 = 18;  // pin 2
-constexpr uint8_t PIN_KEYPAD_ROW_3 = 5;   // pin 3
-constexpr uint8_t PIN_KEYPAD_ROW_4 = 17;  // pin 4
-constexpr uint8_t PIN_KEYPAD_COL_1 = 16;  // pin 5
-constexpr uint8_t PIN_KEYPAD_COL_2 = 4;   // pin 6
-constexpr uint8_t PIN_KEYPAD_COL_3 = 25;  // pin 7 (GPIO2 in v1)
-constexpr uint8_t PIN_KEYPAD_COL_4 = 26;  // pin 8 (GPIO15 in v1)
+// The keypad cable is mounted reversed: connector pin 1 (R1) lands on GPIO26
+// and pin 8 (C4) on GPIO19.
+constexpr uint8_t PIN_KEYPAD_ROW_1 = 26;  // keypad connector pin 1
+constexpr uint8_t PIN_KEYPAD_ROW_2 = 25;  // pin 2
+constexpr uint8_t PIN_KEYPAD_ROW_3 = 4;   // pin 3
+constexpr uint8_t PIN_KEYPAD_ROW_4 = 16;  // pin 4
+constexpr uint8_t PIN_KEYPAD_COL_1 = 17;  // pin 5
+constexpr uint8_t PIN_KEYPAD_COL_2 = 5;   // pin 6
+constexpr uint8_t PIN_KEYPAD_COL_3 = 18;  // pin 7
+constexpr uint8_t PIN_KEYPAD_COL_4 = 19;  // pin 8
+
+// Temporary: prints the state of the 8 keypad pins and GPIO2 to the serial
+// monitor twice a second. Set to false when done debugging.
+constexpr bool KEYPAD_DEBUG = true;
+constexpr uint8_t PIN_KEYPAD_DEBUG_EXTRA = 2;  // pin that R1 was soldered to by mistake
 
 constexpr uint8_t PIN_I2C_SDA = 21;
 constexpr uint8_t PIN_I2C_SCL = 22;
